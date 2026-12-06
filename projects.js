@@ -1,12 +1,13 @@
 /* ===== The only file you edit day to day. ===== */
+/*https://marcsylver.github.io/Portfolio/*/
 
 const SITE = {
-  name: "Your Name",
+  name: "Sylver Challa",
   tagline: "Mechanical engineering student working toward vehicle dynamics and aerodynamics.",
-  email: "you@example.com",
+  email: "challamarcsylver@gmail.com",
   links: [
-    { label: "GitHub", url: "https://github.com/your-username" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" }
+    { label: "GitHub", url: "https://github.com/marcsylver" },
+    //{ label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" }
   ]
 };
 
