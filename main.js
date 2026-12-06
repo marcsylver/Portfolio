@@ -3,7 +3,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const paras = t => esc(t).split(/\n\s*\n/).map(x => `<p>${x}</p>`).join("");
 const PH = "images/placeholder.svg";
 const live = PROJECTS.filter(p => !p.draft);
-const imgsOf = p => (p.images && p.images.length ? p.images : [{ src: PH, caption: "No images yet" }]);
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
+const norm = im => { const id = ytId(im.video); return id ? { ...im, id, src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, type: im.type || "Video" } : im; };
+const imgsOf = p => (p.images && p.images.length ? p.images.map(norm) : [{ src: PH, caption: "No images yet" }]);
 const href = p => `project.html?p=${encodeURIComponent(p.slug)}`;
 const tagList = p => `<ul class="tags">${(p.tags || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
 const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${PH}'">`;
@@ -14,10 +16,13 @@ function home() {
   $("#tagline").textContent = SITE.tagline;
   $("#links").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("");
 
-  const card = p => `<a class="card" href="${href(p)}">
-    <div class="thumb">${img(imgsOf(p)[0].src, p.title)}</div>
+  const card = p => {
+    const c = imgsOf(p)[0];
+    return `<a class="card" href="${href(p)}">
+    <div class="thumb${c.id ? " isv" : ""}">${img(c.src, p.title)}</div>
     <div class="meta"><h3>${esc(p.title)}</h3><span class="date">${esc(p.date)}</span></div>
     <p>${esc(p.summary)}</p>${tagList(p)}</a>`;
+  };
   const feat = live.filter(p => p.featured);
   if (feat.length) $("#featured").innerHTML = feat.map(card).join("");
   else $("#featured-sec").remove();
@@ -49,8 +54,9 @@ function project() {
     <div class="pgrid">
       <div>
         <button class="stage" id="stage" aria-label="Enlarge image"><img id="main" alt=""></button>
+        <div class="stage vid" id="vid" hidden></div>
         <p class="cap" id="cap"></p>
-        ${list.length > 1 ? `<div class="thumbs">${list.map((im, k) => `<button data-k="${k}" aria-label="Show image ${k + 1}">${img(im.src, "")}</button>`).join("")}</div>` : ""}
+        ${list.length > 1 ? `<div class="thumbs">${list.map((im, k) => `<button data-k="${k}" class="${im.id ? "isv" : ""}" aria-label="Show ${im.id ? "video" : "image"} ${k + 1}">${img(im.src, "")}</button>`).join("")}</div>` : ""}
       </div>
       <aside>
         <div class="tb">${cell("Date", p.date)}${cell("Role", p.role)}${cell("Tools", (p.tools || []).join(", "))}</div>
@@ -67,22 +73,34 @@ function project() {
   let cur = 0;
   const show = k => {
     cur = (k + list.length) % list.length;
-    const im = list[cur];
-    main.onerror = () => { main.onerror = null; main.src = PH; };
-    main.src = im.src;
-    main.alt = im.caption || p.title;
+    const im = list[cur], isV = !!im.id;
+    $("#stage").hidden = isV;
+    $("#vid").hidden = !isV;
+    $("#vid").innerHTML = isV
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${im.id}?rel=0" title="${esc(im.caption || p.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : "";
+    if (!isV) {
+      main.onerror = () => { main.onerror = null; main.src = PH; };
+      main.src = im.src;
+      main.alt = im.caption || p.title;
+      $("#lbimg").src = main.src;
+      $("#lbcap").textContent = im.caption || "";
+    }
     $("#cap").innerHTML = (im.type ? `<b>${esc(im.type)}</b>` : "") + esc(im.caption || "");
-    $("#lbimg").src = main.src;
-    $("#lbcap").textContent = im.caption || "";
     document.querySelectorAll(".thumbs button").forEach((b, n) => b.classList.toggle("on", n === cur));
+  };
+  const step = d => {
+    let k = cur;
+    do { k = (k + d + list.length) % list.length; } while (list[k].id && k !== cur);
+    show(k);
   };
   document.querySelectorAll(".thumbs button").forEach(b => (b.onclick = () => show(+b.dataset.k)));
   $("#stage").onclick = () => lb.showModal();
   lb.onclick = () => lb.close();
   document.addEventListener("keydown", e => {
     if (!lb.open) return;
-    if (e.key === "ArrowRight") show(cur + 1);
-    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
   });
   show(0);
 }

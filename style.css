@@ -82,3 +82,10 @@ dialog p{margin:.7rem 0 0;text-align:center;color:#E4E9EE;font-size:.95rem}
 
 @media(max-width:860px){.pgrid{grid-template-columns:1fr}}
 @media(max-width:640px){.row{grid-template-columns:1fr auto}.row .t{display:none}}
+
+/* Video support */
+[hidden]{display:none!important}
+.vid{background:#000;cursor:auto}
+.vid iframe{display:block;width:100%;height:100%;border:0}
+.isv{position:relative}
+.isv::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 0 3px rgba(0,0,0,.7));pointer-events:none}
