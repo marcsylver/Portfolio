@@ -1,6 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const paras = t => esc(t).split(/\n\s*\n/).map(x => `<p>${x}</p>`).join("");
+const body = t => (Array.isArray(t) ? `<ul>${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : paras(t));
 const PH = "images/placeholder.svg";
 const live = PROJECTS.filter(p => !p.draft);
 const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
@@ -14,6 +15,7 @@ function home() {
   document.title = `${SITE.name} | Portfolio`;
   $("#name").textContent = SITE.name;
   $("#tagline").textContent = SITE.tagline;
+  if (SITE.intro) $("#tagline").insertAdjacentHTML("afterend", `<p class="intro">${esc(SITE.intro)}</p>`);
   $("#links").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("");
 
   const card = p => {
@@ -27,12 +29,28 @@ function home() {
   if (feat.length) $("#featured").innerHTML = feat.map(card).join("");
   else $("#featured-sec").remove();
 
-  const row = p => `<a class="row" href="${href(p)}"><b>${esc(p.title)}</b><span class="t">${esc((p.tags || []).join(", "))}</span><span class="d">${esc(p.date)}</span></a>`;
+  // "All projects": show the first `listLimit` rows, then a button reveals the rest (0 = show everything)
+  const limit = SITE.listLimit ?? 6;
+  const row = (p, hide) => `<a class="row${hide ? " more" : ""}" href="${href(p)}"><b>${esc(p.title)}</b><span class="t">${esc((p.tags || []).join(", "))}</span><span class="d">${esc(p.date)}</span></a>`;
   const groups = {};
   live.forEach(p => { const c = p.category || ""; (groups[c] = groups[c] || []).push(p); });
+  let n = 0;
   $("#all").innerHTML = Object.entries(groups)
-    .map(([c, ps]) => (c ? `<h3 class="cat">${esc(c)}</h3>` : "") + ps.map(row).join(""))
+    .map(([c, ps]) => {
+      const head = c ? `<h3 class="cat${limit > 0 && n >= limit ? " more" : ""}">${esc(c)}</h3>` : "";
+      return head + ps.map(p => row(p, limit > 0 && n++ >= limit)).join("");
+    })
     .join("");
+  if (limit > 0 && live.length > limit) {
+    const box = $("#all"), total = live.length;
+    box.classList.add("collapsed");
+    box.insertAdjacentHTML("afterend", `<button class="btn showall" id="showall" aria-expanded="false">Show all ${total} projects</button>`);
+    $("#showall").onclick = e => {
+      const collapsed = box.classList.toggle("collapsed");
+      e.target.textContent = collapsed ? `Show all ${total} projects` : "Show fewer";
+      e.target.setAttribute("aria-expanded", String(!collapsed));
+    };
+  }
 }
 
 function project() {
@@ -63,7 +81,7 @@ function project() {
         <p class="lede">${esc(p.summary)}</p>
         ${tagList(p)}
         <div class="btns">${(p.links || []).map(l => `<a class="btn" href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
-        ${(p.notes || []).length ? `<details open><summary>Project notes</summary>${p.notes.map(([h, t]) => `<h3>${esc(h)}</h3>${paras(t)}`).join("")}</details>` : ""}
+        ${(p.notes || []).length ? `<details open><summary>Project notes</summary>${p.notes.map(([h, t]) => `<h3>${esc(h)}</h3>${body(t)}`).join("")}</details>` : ""}
       </aside>
     </div>
     <nav class="pn">${prev ? `<a href="${href(prev)}">Previous: ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="${href(next)}">Next: ${esc(next.title)}</a>` : ""}</nav>
@@ -106,4 +124,10 @@ function project() {
 }
 
 if (document.body.dataset.page === "home") home(); else project();
-$("#foot").innerHTML = `<span>${esc(SITE.name)}</span>${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : ""}`;
+
+const tel = SITE.number || SITE.phone;
+const digits = tel ? String(tel).replace(/\D/g, "") : "";
+const pretty = digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : tel;
+$("#foot").innerHTML = `<span>${esc(SITE.name)}</span>`
+  + (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : "")
+  + (tel ? `<a href="tel:${digits.length === 10 ? "+1" : ""}${digits}">${esc(pretty)}</a>` : "");
