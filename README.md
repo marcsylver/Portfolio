@@ -2,16 +2,10 @@
 
 Everything on the site is controlled by one file: **`projects.js`**.
 Open `style.css` only to change the look, and `main.js` only to change how the site behaves.
-Never edit `index.html` or `project.html`.
 
 ## Edit text
 GitHub, open `projects.js`, click the pencil icon, change the words, click **Commit changes**.
-The site updates in 1 to 2 minutes (refresh with Ctrl+F5).
-
-Rules that keep it from breaking:
-- Text stays inside double quotes: `"like this"`. To put a double quote inside text, write `\"`.
-- Every line in a block ends with a comma, and every project block `{ ... }` is followed by a comma, except the last one.
-- Don't delete brackets `[ ]`, braces `{ }` or commas you don't understand.
+The site updates in 1 to 2 minutes.
 
 ## Add a project
 Copy one whole project block (from `{` to `},`) in `projects.js`, paste it right after another block, and change the fields.
@@ -59,11 +53,6 @@ Normal YouTube, youtu.be and Shorts links all work. The video plays on the proje
 ## Links at the top of the home page
 In `SITE` at the top of `projects.js`: name, tagline, email, and the `links` list (GitHub, LinkedIn). Delete a line to remove a link. Don't link a profile that is still empty.
 
-## If something breaks
-- **Site is blank or only partly shows:** a comma, quote or bracket is missing in `projects.js`. Check the last thing you edited.
-- **Image is missing:** check the path and capitals, and confirm the file is really inside the `images` folder on GitHub.
-- **Change doesn't show:** wait 2 minutes and press Ctrl+F5. The Actions tab on GitHub should show a green check.
-- **Video doesn't play:** check it is Unlisted (not Private) and the link is complete.
 
 ## Good to know
 - The repo is public. Never put passwords or API keys in it. The email in `projects.js` is public too.
