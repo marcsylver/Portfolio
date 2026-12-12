@@ -16,22 +16,29 @@ const SITE = {
 
 const PROJECTS = [
   {
-    slug: "acceleration-cancelling",   // unique, lowercase, hyphens; never change it later
-    title: "Acceleration-cancelling system",
+    slug: "modal-analysis",   // unique, lowercase, hyphens; never change it later
+    title: "Bracket modes study",
     draft: false,                       // true = hidden; false = published
     featured: true,                   // true = shows under "Selected work"
     category: "",                      // leave empty for now
     date: "2026",
-    tools: ["CAD", "Prototyping"],
-    summary: "A mechanism that cancels the push you feel when a vehicle brakes.",
+    tools: ["Fusion 360 (3D CAD, FEA)"],
+    summary: "A study of the natural frequencies of a bracket and how different ribs can affect its handling of vibrations.",
     links: [],
     images: [
       { src: "images/placeholder.svg", caption: "Describe what this image shows." }
     ],
     notes: [
-      ["Objective", "What it had to do and why it matters. Constraints such as team size, budget and timeline."],
-      ["Results", "How it performed against the objective. If it fell short, what you learned."],
-      ["Technical details", "Short: tools, method, key numbers."]
+      ["Objective", "Study the basics and modal analysis the process of modifying a geometry to better handle loading scenarios."],
+     ["Results", "Comparison of the first three modal frequencies across each L-bracket rib configuration under fixed-fixed mounting constraints:", { table: [
+  ["Configuration", "Mode 1 Frequency", "Mode 2 Frequency", "Mode 3 Frequency"],
+  ["No Rib", "8,001.123 Hz", "14,277.18 Hz", "17,460.00 Hz"],
+  ["Rib 1 (Center Rib)", "7,972.349 Hz", "14,509.62 Hz", "17,554.26 Hz"],
+  ["Rib 2 (Twin Side Ribs)", "7,989.488 Hz", "14,404.93 Hz", "17,536.269 Hz"]
+] }, "Because the bracket is bolted at both ends the principal bending shape is already prevented."+
+     " Thus, although the twin ribs configuration offers a better resistance to static stress, the no rib version is preferred in case vibration is the only concern"+ 
+     " because it uses less material and has a high enough modal frequency"],
+ ["Technical details", "Focused the modifications on the first modal frequency since the higher modes were very unlikely in the loading scenario I considered"]
     ]
   },
   {
