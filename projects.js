@@ -34,10 +34,10 @@ const PROJECTS = [
     notes: [
       ["Objective", "Study the basics of modal analysis and the process of modifying a geometry to better handle loading scenarios and vibrations."],
      ["Results", "Comparison of the first three modal frequencies across each L-bracket rib configuration under fixed-fixed mounting constraints:", { table: [
-  ["Configuration", "Mode 1 Frequency", "Mode 2 Frequency", "Mode 3 Frequency"],
-  ["No Rib", "8,001.123 Hz", "14,277.18 Hz", "17,460.00 Hz"],
-  ["Rib 1 (Center Rib)", "7,972.349 Hz", "14,509.62 Hz", "17,554.26 Hz"],
-  ["Rib 2 (Twin Side Ribs)", "7,989.488 Hz", "14,404.93 Hz", "17,536.269 Hz"]
+  ["Configuration", "Mode 1 Frequency (Hz)", "Mode 2 Frequency (Hz)", "Mode 3 Frequency (Hz)"],
+  ["No Rib", "8,001.123", "14,277.18", "17,460.00"],
+  ["Rib 1 (Center Rib)", "7,972.349", "14,509.62", "17,554.26"],
+  ["Rib 2 (Twin Side Ribs)", "7,989.488", "14,404.93", "17,536.269"]
 ] }, "Because the bracket is bolted at both ends the principal bending shape is already prevented."+
      " Thus, although the twin ribs configuration offers a better resistance to static stress, the no rib version is preferred in case vibration is the only concern"+ 
      " because it uses less material and has a high enough modal frequency"],
