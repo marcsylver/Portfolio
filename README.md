@@ -2,22 +2,11 @@
 
 Everything on the site is controlled by one file: **`projects.js`**.
 Open `style.css` only to change the look, and `main.js` only to change how the site behaves.
-Never edit `index.html` or `project.html`.
 
-## Edit text
-GitHub, open `projects.js`, click the pencil icon, change the words, click **Commit changes**.
-The site updates in 1 to 2 minutes.
-
-Rules that keep it from breaking:
-- Text stays inside double quotes: `"like this"`. To put a double quote inside text, write `\"`.
-- Every line in a block ends with a comma, and every project block `{ ... }` is followed by a comma, except the last one.
-- Don't delete brackets `[ ]`, braces `{ }` or commas you don't understand.
 
 ## The top of the home page (`SITE`)
 `name`, `tagline`, `email`, `links` (GitHub, LinkedIn). Optional: `intro` (2 to 3 sentences under the tagline) and `listLimit`.
-- To hide a link or a line, put `//` in front of it, or delete it. Don't link a profile that is still empty.
 - `listLimit: 6` is the default: "All projects" shows 6 rows, then a button shows the rest. `listLimit: 0` shows everything.
-- Education belongs on your resume. One phrase in the tagline or intro is enough here.
 - Everything in this repo is public, including your email.
 
 ## Add a project
@@ -37,10 +26,6 @@ Copy a whole project block, paste it after another block, and fill it in. Keep `
 
 Order on the site = order in the file. Move blocks up or down to reorder.
 
-### Writing each project (from the MIT Comm Lab guide)
-- `summary` is read first. Lead with what it is and how it performed. Plain words.
-- Use strong verbs: designed, machined, analyzed. Avoid used, did, helped.
-- Say what didn't work and what you learned.
 
 ## Notes: text, bullets and tables
 Each note is `["Heading", piece, piece, ...]`. A piece is a sentence, a bullet list, or a table, in any order.
@@ -57,10 +42,6 @@ notes: [
   ] }]
 ]
 ```
-Table rules:
-- The first row is the header.
-- Every row has the same number of cells, and every cell is in quotes, even numbers.
-- Keep it to 2 to 4 short columns. The notes column is narrow. For bigger data, use a plot image instead.
 
 ## Photos
 1. Format: JPG, PNG or WebP. **Not HEIC** (the iPhone default). Export or convert to JPG.
@@ -92,13 +73,6 @@ Normal YouTube, youtu.be and Shorts links all work. It plays on the project page
 
 ## Tailoring for an application
 This site is your master portfolio. For a specific job or program, send direct links to the 3 or 4 most relevant project pages in your email or cover letter. Open a project and copy its address from the browser.
-
-## If something breaks
-- **Site is blank or only partly shows:** a comma, quote or bracket is missing in `projects.js`. Check the last thing you edited.
-- **A project doesn't show:** check `draft` is `false`.
-- **Image is missing:** check the path and capitals, and confirm the file is really inside the `images` folder on GitHub.
-- **Change doesn't show:** open the Actions tab on GitHub and wait for a green check on the latest run, then hard refresh with Ctrl+Shift+R. A private window always shows the newest version.
-- **Video doesn't play:** check it is Unlisted (not Private) and the link is complete.
 
 ## Good to know
 - Never put passwords or API keys in this repo. Old versions stay visible in the history.
