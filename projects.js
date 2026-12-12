@@ -26,7 +26,10 @@ const PROJECTS = [
     summary: "A study of the natural frequencies of a bracket and how different ribs can affect its handling of vibrations.",
     links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Describe what this image shows." }
+      { src: "images/project1/study-view.png", caption: "Initial view of the modal analysis." },
+       {src: "images/project1/no-rib.png", caption: " Analysis result without rib"},
+       {src: "images/project1/rib1.png", caption: " Analysis result with center rib. Thickness 5mm"},
+       {src: "images/project1/rib2.png", caption: " Analysis result with twin ribs. Thickness 2mm"}
     ],
     notes: [
       ["Objective", "Study the basics and modal analysis the process of modifying a geometry to better handle loading scenarios."],
