@@ -46,8 +46,8 @@ const PROJECTS = [
     ]
   },
   {
-    slug: "suspension-simulator",
-    title: "Suspension simulator",
+    slug: "mitigate-acceleration",
+    title: "Linear acceleration mitigation",
     draft: true,
     featured: false,
     category: "",
