@@ -18,8 +18,8 @@ const PROJECTS = [
   {
     slug: "acceleration-cancelling",   // unique, lowercase, hyphens; never change it later
     title: "Acceleration-cancelling system",
-    draft: true,                       // true = hidden; false = published
-    featured: false,                   // true = shows under "Selected work"
+    draft: false,                       // true = hidden; false = published
+    featured: true,                   // true = shows under "Selected work"
     category: "",                      // leave empty for now
     date: "2026",
     tools: ["CAD", "Prototyping"],
