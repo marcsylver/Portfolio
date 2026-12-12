@@ -1,108 +1,102 @@
-/* ===== The only file you edit day to day. ===== */
-/*https://marcsylver.github.io/Portfolio/*/
+/* ===== The only file you edit day to day. =====
+   Every project below is a draft (hidden). To publish one: fill it in, then set draft: false.
+   To add a project, copy a whole block { ... }, paste it after another block, and change the slug. */
 
 const SITE = {
   name: "Sylver Challa",
   tagline: "Mechanical engineering student working toward vehicle dynamics and aerodynamics.",
   email: "challamarcsylver@gmail.com",
   links: [
-    { label: "GitHub", url: "https://github.com/marcsylver" },
-    //{ label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" }
+    { label: "GitHub", url: "https://github.com/marcsylver" }
+    // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" }
   ]
 };
 
-/* One block per project. Order here is the order on the site.
-   featured: true   shows under "Selected work" (3 to 5 works best)
-   draft: true      hides the project everywhere until it is ready
-   category: ""     leave empty for now; fill it in later and "All projects" groups itself
-   images           first image is the cover. type is a short label: Photo, CAD, Simulated,
-                    Measured, Schematic, AI-generated
-   notes            [heading, text] pairs. Add, remove or rename them freely. */
 const PROJECTS = [
   {
-    slug: "acceleration-cancelling",
+    slug: "acceleration-cancelling",   // unique, lowercase, hyphens; never change it later
     title: "Acceleration-cancelling system",
-    featured: true,
-    draft: false,
+    draft: true,                       // true = hidden; false = published
+    featured: false,                   // true = shows under "Selected work"
+    category: "",                      // leave empty for now
     date: "2026",
-    role: "Design and build",
     tools: ["CAD", "Prototyping"],
-    category: "",
     summary: "A mechanism that cancels the push you feel when a vehicle brakes.",
-    tags: ["Mechanism design", "Prototyping"],
-    links: [{ label: "Code on GitHub", url: "https://github.com/your-username/your-repo" }],
+    links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Cover image: your best photo of the prototype.", type: "Photo" },
-      { src: "images/placeholder.svg", caption: "A sketch or CAD view.", type: "CAD" }
+      { src: "images/placeholder.svg", caption: "Describe what this image shows." }
     ],
     notes: [
-      ["Brief", "Cancel the felt push of linear acceleration, for example during braking."],
-      ["Approach", "Describe the v1 ramp prototype and what v2 changes."],
-      ["Outcome", "Add what you measured and what you learned."]
+      ["Objective", "What it had to do and why it matters. Constraints such as team size, budget and timeline."],
+      ["My contribution", ["Designed ...", "Built ...", "Tested ..."]],
+      ["Results", "How it performed against the objective. If it fell short, what you learned."],
+      ["Technical details", "Short: tools, method, key numbers."]
     ]
   },
   {
     slug: "suspension-simulator",
     title: "Suspension simulator",
-    featured: true,
-    draft: false,
-    date: "2026",
-    role: "Simulation",
-    tools: ["Python", "Colab"],
+    draft: true,
+    featured: false,
     category: "",
+    date: "2026",
+    tools: ["Python", "Colab"],
     summary: "A quarter-car model driven over a bump, with the damper tuned for comfort and grip.",
-    tags: ["Vehicle dynamics", "Python"],
-    links: [{ label: "Code on GitHub", url: "https://github.com/your-username/your-repo" }],
+    links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Body height after a 50 mm step, three damper settings.", type: "Simulated" }
+      { src: "images/placeholder.svg", caption: "Body height after a 50 mm step, three damper settings." }
     ],
     notes: [
-      ["Brief", "Model one corner of a car, drive it over a bump and tune the damper."],
-      ["Approach", "Quarter-car model with two second-order equations, solved numerically in Python. Damper swept from low to high."],
-      ["Outcome", "Add your plots, your damper recommendation and why."]
+      ["Objective", "Model one corner of a car, drive it over a bump and tune the damper."],
+      ["My contribution", ["Wrote the equations of motion", "Solved them numerically in Python", "Compared three damper settings"]],
+      ["Results", "A sentence about what you found, then a table:", { table: [
+        ["Damper setting", "Damping ratio", "Settling time"],
+        ["Low", "", ""],
+        ["Medium", "", ""],
+        ["High", "", ""]
+      ] }],
+      ["Technical details", "Short: tools, method, key numbers."]
     ]
   },
   {
     slug: "bracket-vibration",
     title: "How a bracket shakes",
-    featured: true,
-    draft: false,
-    date: "2026",
-    role: "Simulation study",
-    tools: ["Fusion", "Modal analysis"],
+    draft: true,
+    featured: false,
     category: "",
+    date: "2026",
+    tools: ["Fusion", "Modal analysis"],
     summary: "Natural frequencies of an L-bracket, then ribs placed where the mode shape said to.",
-    tags: ["CAD", "FEA"],
     links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Mode 1 animation frame.", type: "Simulated" },
-      { src: "images/placeholder.svg", caption: "The bracket model.", type: "CAD" }
+      { src: "images/placeholder.svg", caption: "Mode 1 animation frame." },
+      { src: "images/placeholder.svg" }
     ],
     notes: [
-      ["Brief", "Find the speeds an L-shaped aluminium bracket likes to vibrate at, then move them."],
-      ["Approach", "Modal analysis for five modes. A rib where mode 1 moved most, then one where it barely moved, and compare the shifts."],
-      ["Outcome", "Add your frequency table and which rib worked better."]
+      ["Objective", "Find the speeds an L-shaped aluminium bracket likes to vibrate at, then move them."],
+      ["My contribution", ["Modeled the bracket", "Ran modal analysis for five modes", "Added ribs and compared the shifts"]],
+      ["Results", "Add your frequency table and which rib worked better."],
+      ["Technical details", "Short: tools, method, key numbers."]
     ]
   },
   {
     slug: "cooling-curve",
     title: "How things cool down",
+    draft: true,
     featured: false,
-    draft: false,
-    date: "2026",
-    role: "Experiment",
-    tools: ["Python", "Thermometer"],
     category: "",
+    date: "2026",
+    tools: ["Python", "Thermometer"],
     summary: "A mug of hot water cooling, fitted with Newton's law of cooling to extract the time constant.",
-    tags: ["Experiment", "Data analysis"],
     links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Measured points with the fitted curve.", type: "Measured" }
+      "images/placeholder.svg"
     ],
     notes: [
-      ["Brief", "Measure something cooling, then predict it."],
-      ["Approach", "Temperature every 30 seconds, log trick for a straight-line least-squares fit, prediction tested at an unmeasured time."],
-      ["Outcome", "Add both time constants and how far off the prediction was."]
+      ["Objective", "Measure something cooling, then predict it."],
+      ["My contribution", ["Measured temperature every 30 seconds", "Fitted the curve by least squares", "Tested a prediction at an unmeasured time"]],
+      ["Results", "Add both time constants and how far off the prediction was."],
+      ["Technical details", "Short: tools, method, key numbers."]
     ]
   }
 ];

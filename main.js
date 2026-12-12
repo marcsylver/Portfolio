@@ -1,14 +1,24 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const paras = t => esc(t).split(/\n\s*\n/).map(x => `<p>${x}</p>`).join("");
-const body = t => (Array.isArray(t) ? `<ul>${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : paras(t));
+const table = rows => {
+  if (!Array.isArray(rows) || !rows.length) return "";
+  const [head, ...rest] = rows;
+  const tr = (r, tag) => `<tr>${[].concat(r).map(c => `<${tag}>${esc(c)}</${tag}>`).join("")}</tr>`;
+  return `<div class="tablewrap"><table><thead>${tr(head, "th")}</thead><tbody>${rest.map(r => tr(r, "td")).join("")}</tbody></table></div>`;
+};
+// A note block is a paragraph (string), a bullet list (array of strings) or a table ({ table: [...] })
+const block = b => (Array.isArray(b) ? `<ul>${b.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : b && b.table ? table(b.table) : paras(b));
 const PH = "images/placeholder.svg";
 const live = PROJECTS.filter(p => !p.draft);
 const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
-const norm = im => { const id = ytId(im.video); return id ? { ...im, id, src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, type: im.type || "Video" } : im; };
-const imgsOf = p => (p.images && p.images.length ? p.images.map(norm) : [{ src: PH, caption: "No images yet" }]);
+const norm = im => {
+  if (typeof im === "string") im = ytId(im) ? { video: im } : { src: im };
+  const id = ytId(im.video);
+  return id ? { ...im, id, src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` } : im;
+};
+const imgsOf = p => (p.images && p.images.length ? p.images.map(norm) : [{ src: PH }]);
 const href = p => `project.html?p=${encodeURIComponent(p.slug)}`;
-const tagList = p => `<ul class="tags">${(p.tags || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
 const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src='${PH}'">`;
 
 function home() {
@@ -17,13 +27,14 @@ function home() {
   $("#tagline").textContent = SITE.tagline;
   if (SITE.intro) $("#tagline").insertAdjacentHTML("afterend", `<p class="intro">${esc(SITE.intro)}</p>`);
   $("#links").innerHTML = SITE.links.map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("");
+  if (!live.length) { $("#featured-sec").remove(); $("#all").parentElement.remove(); return; }
 
   const card = p => {
     const c = imgsOf(p)[0];
     return `<a class="card" href="${href(p)}">
     <div class="thumb${c.id ? " isv" : ""}">${img(c.src, p.title)}</div>
     <div class="meta"><h3>${esc(p.title)}</h3><span class="date">${esc(p.date)}</span></div>
-    <p>${esc(p.summary)}</p>${tagList(p)}</a>`;
+    <p>${esc(p.summary)}</p></a>`;
   };
   const feat = live.filter(p => p.featured);
   if (feat.length) $("#featured").innerHTML = feat.map(card).join("");
@@ -31,7 +42,7 @@ function home() {
 
   // "All projects": show the first `listLimit` rows, then a button reveals the rest (0 = show everything)
   const limit = SITE.listLimit ?? 6;
-  const row = (p, hide) => `<a class="row${hide ? " more" : ""}" href="${href(p)}"><b>${esc(p.title)}</b><span class="t">${esc((p.tags || []).join(", "))}</span><span class="d">${esc(p.date)}</span></a>`;
+  const row = (p, hide) => `<a class="row${hide ? " more" : ""}" href="${href(p)}"><b>${esc(p.title)}</b><span class="t">${esc((p.tools || []).join(", "))}</span><span class="d">${esc(p.date)}</span></a>`;
   const groups = {};
   live.forEach(p => { const c = p.category || ""; (groups[c] = groups[c] || []).push(p); });
   let n = 0;
@@ -77,11 +88,10 @@ function project() {
         ${list.length > 1 ? `<div class="thumbs">${list.map((im, k) => `<button data-k="${k}" class="${im.id ? "isv" : ""}" aria-label="Show ${im.id ? "video" : "image"} ${k + 1}">${img(im.src, "")}</button>`).join("")}</div>` : ""}
       </div>
       <aside>
-        <div class="tb">${cell("Date", p.date)}${cell("Role", p.role)}${cell("Tools", (p.tools || []).join(", "))}</div>
+        <div class="tb">${cell("Date", p.date)}${cell("Tools", (p.tools || []).join(", "))}</div>
         <p class="lede">${esc(p.summary)}</p>
-        ${tagList(p)}
         <div class="btns">${(p.links || []).map(l => `<a class="btn" href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
-        ${(p.notes || []).length ? `<details open><summary>Project notes</summary>${p.notes.map(([h, t]) => `<h3>${esc(h)}</h3>${body(t)}`).join("")}</details>` : ""}
+        ${(p.notes || []).length ? `<details open><summary>Project notes</summary>${p.notes.map(([h, ...bs]) => `<h3>${esc(h)}</h3>${bs.map(block).join("")}`).join("")}</details>` : ""}
       </aside>
     </div>
     <nav class="pn">${prev ? `<a href="${href(prev)}">Previous: ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="${href(next)}">Next: ${esc(next.title)}</a>` : ""}</nav>
@@ -104,7 +114,8 @@ function project() {
       $("#lbimg").src = main.src;
       $("#lbcap").textContent = im.caption || "";
     }
-    $("#cap").innerHTML = (im.type ? `<b>${esc(im.type)}</b>` : "") + esc(im.caption || "");
+    $("#cap").textContent = im.caption || "";
+    $("#cap").hidden = !im.caption;
     document.querySelectorAll(".thumbs button").forEach((b, n) => b.classList.toggle("on", n === cur));
   };
   const step = d => {
@@ -124,10 +135,4 @@ function project() {
 }
 
 if (document.body.dataset.page === "home") home(); else project();
-
-const tel = SITE.number || SITE.phone;
-const digits = tel ? String(tel).replace(/\D/g, "") : "";
-const pretty = digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : tel;
-$("#foot").innerHTML = `<span>${esc(SITE.name)}</span>`
-  + (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : "")
-  + (tel ? `<a href="tel:${digits.length === 10 ? "+1" : ""}${digits}">${esc(pretty)}</a>` : "");
+$("#foot").innerHTML = `<span>${esc(SITE.name)}</span>` + (SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : "");

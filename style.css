@@ -33,11 +33,8 @@ h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.05}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.9rem 1rem .2rem}
 .card h3{font-size:1.75rem}
 .date{color:var(--soft);font-size:.95rem;white-space:nowrap}
-.card p{margin:0;padding:0 1rem .8rem;color:var(--soft);font-size:1rem;line-height:1.5}
-.card .tags{padding:0 1rem 1rem}
+.card p{margin:0;padding:0 1rem 1rem;color:var(--soft);font-size:1rem;line-height:1.5}
 .card:hover h3{color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
-.tags li{border:1px solid var(--line);padding:.05rem .55rem;font-size:.88rem;color:var(--soft)}
 
 /* All projects list */
 .cat{font-size:1.3rem;color:var(--soft);margin:2rem 0 .25rem}
@@ -54,7 +51,6 @@ h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.05}
 .stage{display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--ink);background:var(--sheet);cursor:zoom-in}
 .stage img{display:block;width:100%;height:100%;object-fit:contain}
 .cap{margin:.6rem 0 0;min-height:1.6em;color:var(--soft);font-size:.95rem}
-.cap b{color:var(--ink);font-weight:500;border:1px solid var(--line);padding:0 .4rem;margin-right:.5rem}
 .thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
 .thumbs button{width:76px;aspect-ratio:1;padding:0;border:1px solid var(--line);background:var(--sheet);cursor:pointer}
 .thumbs button.on{border:2px solid var(--accent)}
@@ -100,3 +96,9 @@ button.btn{font:inherit;color:inherit;cursor:pointer}
 details ul{margin:0 0 .6rem;padding-left:1.2rem}
 details li{margin:.2rem 0}
 body[data-page="project"] .wrap{max-width:1240px}
+
+/* Tables in notes */
+.tablewrap{overflow-x:auto;margin:.3rem 0 .8rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .6rem .4rem 0;border-bottom:1px solid var(--line)}
+th{font:600 1rem var(--head);border-bottom:1px solid var(--ink)}
