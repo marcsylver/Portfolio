@@ -42,7 +42,7 @@ const PROJECTS = [
 ] }, "Because the bracket is bolted at both ends the principal bending shape is already prevented."+
      " Thus, although the twin ribs configuration offers a better resistance to static stress, the no rib version is preferred in case vibration is the only concern"+ 
      " because it uses less material and has a high enough modal frequency"],
- ["Technical details", "Focused the modifications on the first modal frequency since the higher modes were very unlikely in the loading scenario I considered"]
+ ["Technical details", "Focused the modifications on the 1st modal frequency since the higher modes had 2X the frequency. Highly unlikely."]
     ]
   },
 
@@ -58,27 +58,31 @@ const PROJECTS = [
     draft: false,
     featured: true,
     category: "",
-    date: "2026",
-    tools: ["Python", "Colab"],
-    summary: "A quarter-car model driven over a bump, with the damper tuned for comfort and grip.",
+    date: "2025",
+    tools: ["Arduino IDE (C++)", "Fusion 360 (3D CAD)", "3D Printing"],
+    summary: "A system that slides in the opposite direction of the acceleration.",
     links: [],
     images: [
-      { src: "images/placeholder.svg", caption: "Body height after a 50 mm step, three damper settings." }
+      { src: "images/acceleration-project/full-view.jpg", caption: "Finished assembly." },
+       { src: "images/acceleration-project/interior-view.jpg", caption: "Interior electronics layout."},
        { video: "https://youtube.com/shorts/R8KwOoPnA5E?si=TjEbwu8HTvnUgFM0", caption: "Ramp fit test." },
-       { video: "https://youtube.com/shorts/88vPeQomku0?si=u_DyrVAdLwGx3dW1", caption: "Demo finished assembly." },
+       { video: "https://youtube.com/shorts/88vPeQomku0?si=u_DyrVAdLwGx3dW1", caption: "Demo finished assembly." }
        
     ],
     notes: [
-      ["Objective", "Model one corner of a car, drive it over a bump and tune the damper."],
-      ["Results", "A sentence about what you found, then a table:", { table: [
-        ["Damper setting", "Damping ratio", "Settling time"],
-        ["Low", "", ""],
-        ["Medium", "", ""],
-        ["High", "", ""]
-      ] }],
-      ["Technical details", "Short: tools, method, key numbers."]
+      ["Objective", "Design and build a system to counteract linear acceleration that passengers experience in cars."],
+      ["Results", "Finished assembly reacted to detected motion but could slide in one direction only. Multi pieces ramp test failed due to weak joints. "+
+      "The ramp hd to be split to print with a limited bed size."],
+      ["Technical details", "Integrated an Arduino, 2 MPU6050 (accelerometers), 2 TT Motors (actuators), and a TB6612FNG (motor driver) to read "+
+      "motion data and actuate the passenger module through the designed rack and pinion system."]
     ]
   },
+
+
+
+
+
+   
   {
     slug: "bracket-vibration",
     title: "How a bracket shakes",
