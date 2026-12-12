@@ -2,6 +2,8 @@
    Every project below is a draft (hidden). To publish one: fill it in, then set draft: false.
    To add a project, copy a whole block { ... }, paste it after another block, and change the slug. */
 
+// Live site: https://marcsylver.github.io/Portfolio/
+
 const SITE = {
   name: "Sylver Challa",
   tagline: "Mechanical engineering student working toward vehicle dynamics and aerodynamics.",
@@ -28,7 +30,6 @@ const PROJECTS = [
     ],
     notes: [
       ["Objective", "What it had to do and why it matters. Constraints such as team size, budget and timeline."],
-      ["My contribution", ["Designed ...", "Built ...", "Tested ..."]],
       ["Results", "How it performed against the objective. If it fell short, what you learned."],
       ["Technical details", "Short: tools, method, key numbers."]
     ]
@@ -48,7 +49,6 @@ const PROJECTS = [
     ],
     notes: [
       ["Objective", "Model one corner of a car, drive it over a bump and tune the damper."],
-      ["My contribution", ["Wrote the equations of motion", "Solved them numerically in Python", "Compared three damper settings"]],
       ["Results", "A sentence about what you found, then a table:", { table: [
         ["Damper setting", "Damping ratio", "Settling time"],
         ["Low", "", ""],
@@ -74,7 +74,6 @@ const PROJECTS = [
     ],
     notes: [
       ["Objective", "Find the speeds an L-shaped aluminium bracket likes to vibrate at, then move them."],
-      ["My contribution", ["Modeled the bracket", "Ran modal analysis for five modes", "Added ribs and compared the shifts"]],
       ["Results", "Add your frequency table and which rib worked better."],
       ["Technical details", "Short: tools, method, key numbers."]
     ]
@@ -94,7 +93,6 @@ const PROJECTS = [
     ],
     notes: [
       ["Objective", "Measure something cooling, then predict it."],
-      ["My contribution", ["Measured temperature every 30 seconds", "Fitted the curve by least squares", "Tested a prediction at an unmeasured time"]],
       ["Results", "Add both time constants and how far off the prediction was."],
       ["Technical details", "Short: tools, method, key numbers."]
     ]
