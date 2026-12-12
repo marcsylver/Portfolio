@@ -45,11 +45,18 @@ const PROJECTS = [
  ["Technical details", "Focused the modifications on the first modal frequency since the higher modes were very unlikely in the loading scenario I considered"]
     ]
   },
+
+
+
+
+
+
+   
   {
     slug: "mitigate-acceleration",
     title: "Linear acceleration mitigation",
-    draft: true,
-    featured: false,
+    draft: false,
+    featured: true,
     category: "",
     date: "2026",
     tools: ["Python", "Colab"],
@@ -57,6 +64,9 @@ const PROJECTS = [
     links: [],
     images: [
       { src: "images/placeholder.svg", caption: "Body height after a 50 mm step, three damper settings." }
+       { video: "https://youtube.com/shorts/R8KwOoPnA5E?si=TjEbwu8HTvnUgFM0", caption: "Ramp fit test." },
+       { video: "https://youtube.com/shorts/88vPeQomku0?si=u_DyrVAdLwGx3dW1", caption: "Demo finished assembly." },
+       
     ],
     notes: [
       ["Objective", "Model one corner of a car, drive it over a bump and tune the damper."],
