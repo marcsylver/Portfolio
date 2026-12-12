@@ -17,7 +17,7 @@ const SITE = {
 const PROJECTS = [
   {
     slug: "modal-analysis",   // unique, lowercase, hyphens; never change it later
-    title: "Bracket modes study",
+    title: "Bracket modal shapes",
     draft: false,                       // true = hidden; false = published
     featured: true,                   // true = shows under "Selected work"
     category: "",                      // leave empty for now
@@ -32,7 +32,7 @@ const PROJECTS = [
        {src: "images/project1/rib2.png", caption: " Analysis result with twin ribs. Thickness 2mm"}
     ],
     notes: [
-      ["Objective", "Study the basics and modal analysis the process of modifying a geometry to better handle loading scenarios."],
+      ["Objective", "Study the basics of modal analysis and the process of modifying a geometry to better handle loading scenarios and vibrations."],
      ["Results", "Comparison of the first three modal frequencies across each L-bracket rib configuration under fixed-fixed mounting constraints:", { table: [
   ["Configuration", "Mode 1 Frequency", "Mode 2 Frequency", "Mode 3 Frequency"],
   ["No Rib", "8,001.123 Hz", "14,277.18 Hz", "17,460.00 Hz"],
