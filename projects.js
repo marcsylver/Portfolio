@@ -6,7 +6,7 @@
 
 const SITE = {
   name: "Sylver Challa",
-  tagline: "Mechanical engineering student working toward vehicle dynamics and aerodynamics.",
+  tagline: "Mechanical engineering student interested in analysis and simulation for aerodynamics and vehicle dynamics.",
   email: "challamarcsylver@gmail.com",
   links: [
     { label: "GitHub", url: "https://github.com/marcsylver" }
